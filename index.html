@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>올스마일치과의원 계양점 | All Smiles Dental Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --brand-primary: #5fc1c6;
+      --brand-primary-dark: #43a6ab;
+      --brand-primary-soft: #eef9f9;
+      --brand-ink: #221814;
+      --text-body: #4a4340;
+      --text-muted: #766f6c;
+      --surface-white: #ffffff;
+      --surface-light: #f8fbfb;
+      --border-soft: #e4ecec;
+      --shadow-sm: 0 6px 24px rgba(34, 24, 20, 0.05);
+      --shadow-md: 0 14px 36px rgba(34, 24, 20, 0.08);
+      --radius-sm: 10px;
+      --radius-md: 18px;
+      --radius-lg: 28px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Noto Sans KR", "Plus Jakarta Sans", sans-serif;
+      color: var(--brand-ink);
+      background-color: var(--surface-white);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 78px;
+      gap: 20px;
+    }
+
+    .logo-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-img {
+      display: block;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-nav {
+      width: 48px;
+      height: 48px;
+    }
+
+    .brand-logo-footer {
+      width: 52px;
+      height: 52px;
+      background: #ffffff;
+      border-radius: 50%;
+      padding: 2px;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .logo-text strong {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--brand-ink);
+    }
+
+    .logo-text span {
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--brand-primary-dark);
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+      font-size: 0.93rem;
+      font-weight: 500;
+      color: var(--text-body);
+    }
+
+    .nav-links a:hover {
+      color: var(--brand-primary-dark);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background-color: var(--brand-primary);
+      color: var(--surface-white);
+      box-shadow: 0 8px 20px rgba(95, 193, 198, 0.3);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--brand-primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background-color: var(--surface-white);
+      color: var(--brand-ink);
+      border-color: var(--border-soft);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--brand-primary);
+      color: var(--brand-primary-dark);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 1.1rem;
+      color: var(--brand-ink);
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 68px;
+      background: linear-gradient(135deg, #f3fbfb 0%, #ffffff 58%, #eef9f9 100%);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--brand-primary-soft);
+      color: var(--brand-primary-dark);
+      border: 1px solid rgba(95, 193, 198, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.25;
+      font-weight: 700;
+      color: var(--brand-ink);
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 span {
+      color: var(--brand-primary-dark);
+    }
+
+    .hero p {
+      font-size: 1.03rem;
+      color: var(--text-body);
+      margin-bottom: 28px;
+      max-width: 580px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .hero-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .highlight-item strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--brand-ink);
+    }
+
+    .highlight-item span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .hero-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-photo-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--brand-primary-soft);
+    }
+
+    .hero-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-photo-tag {
+      position: absolute;
+      left: 16px;
+      bottom: 14px;
+      background: rgba(34, 24, 20, 0.78);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero-card-body {
+      padding: 24px 28px 28px;
+    }
+
+    .quick-info-list {
+      text-align: left;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 20px;
+      font-size: 0.92rem;
+    }
+
+    .quick-info-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 9px;
+      border-bottom: 1px dashed var(--border-soft);
+    }
+
+    .quick-info-list strong {
+      color: var(--brand-ink);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .quick-info-list span {
+      color: var(--text-body);
+      text-align: right;
+    }
+
+    .quick-info-list .closed-text {
+      color: #a85448;
+      font-weight: 600;
+    }
+
+    /* Sections */
+    section {
+      padding: 76px 0;
+    }
+
+    .section-header {
+      max-width: 680px;
+      margin-bottom: 42px;
+    }
+
+    .section-tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brand-primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      line-height: 1.3;
+      margin-bottom: 12px;
+      color: var(--brand-ink);
+    }
+
+    .section-header p {
+      color: var(--text-body);
+      font-size: 0.98rem;
+    }
+
+    .bg-light {
+      background-color: var(--surface-light);
+    }
+
+    /* Clinic Tour Gallery */
+    .tour-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .tour-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .tour-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .tour-img-box {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--brand-primary-soft);
+    }
+
+    .tour-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .tour-card:hover .tour-img-box img {
+      transform: scale(1.03);
+    }
+
+    .tour-caption {
+      padding: 20px 22px;
+    }
+
+    .tour-caption-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .tour-caption h3 {
+      font-size: 1.1rem;
+      color: var(--brand-ink);
+    }
+
+    .tour-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--brand-primary-dark);
+      background: var(--brand-primary-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .tour-caption p {
+      font-size: 0.91rem;
+      color: var(--text-muted);
+    }
+
+    /* Philosophy */
+    .philosophy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .info-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--brand-primary-soft);
+      color: var(--brand-primary-dark);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    .info-card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 10px;
+      color: var(--brand-ink);
+    }
+
+    .info-card p {
+      font-size: 0.93rem;
+      color: var(--text-body);
+    }
+
+    /* Doctor / Medical Staff */
+    .doctor-card {
+      display: grid;
+      grid-template-columns: 0.9fr 1.5fr;
+      gap: 36px;
+      align-items: start;
+      background: var(--surface-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .doctor-profile-box {
+      background: linear-gradient(160deg, var(--brand-primary-soft) 0%, #ffffff 100%);
+      border: 1px solid rgba(95, 193, 198, 0.35);
+      border-radius: var(--radius-md);
+      padding: 28px 24px;
+      text-align: center;
+    }
+
+    .doctor-emblem-wrap {
+      width: 104px;
+      height: 104px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: var(--surface-white);
+      border: 1px solid rgba(95, 193, 198, 0.45);
+      box-shadow: 0 8px 20px rgba(95, 193, 198, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .doctor-emblem-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .doctor-role {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--brand-primary-dark);
+      background: var(--surface-white);
+      border: 1px solid rgba(95, 193, 198, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .doctor-profile-box h3 {
+      font-size: 1.45rem;
+      color: var(--brand-ink);
+      margin-bottom: 6px;
+    }
+
+    .doctor-profile-box .degree {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .doctor-quote {
+      font-size: 0.9rem;
+      color: var(--text-body);
+      background: var(--surface-white);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .career-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--brand-ink);
+      margin-bottom: 14px;
+    }
+
+    .career-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 18px;
+      font-size: 0.92rem;
+      color: var(--text-body);
+    }
+
+    .career-list li {
+      position: relative;
+      padding-left: 16px;
+    }
+
+    .career-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--brand-primary-dark);
+      font-weight: 700;
+    }
+
+    /* Treatments */
+    .treatment-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .treatment-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .treatment-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--brand-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .treatment-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .treatment-card h3 {
+      font-size: 1.08rem;
+      color: var(--brand-ink);
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--brand-primary);
+    }
+
+    .treatment-items {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--brand-primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .treatment-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .treatment-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--brand-ink);
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-soft);
+    }
+
+    .treatment-card:hover .treatment-link {
+      color: var(--brand-primary-dark);
+    }
+
+    /* Hours & Location */
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.94rem;
+    }
+
+    .hours-table th,
+    .hours-table td {
+      padding: 12px 6px;
+      border-bottom: 1px solid var(--border-soft);
+      text-align: left;
+    }
+
+    .hours-table td:last-child {
+      text-align: right;
+      font-weight: 500;
+    }
+
+    .lunch-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background-color: var(--brand-primary-soft);
+      border: 1px solid rgba(95, 193, 198, 0.35);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+
+    .lunch-box strong {
+      color: var(--brand-ink);
+    }
+
+    .lunch-box span {
+      color: var(--brand-primary-dark);
+      font-weight: 700;
+    }
+
+    .night-pill {
+      display: inline-block;
+      background: var(--brand-primary-soft);
+      color: var(--brand-primary-dark);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+
+    .closed-text {
+      color: #a85448;
+      font-weight: 600 !important;
+    }
+
+    .hours-note {
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .map-card {
+      background: linear-gradient(145deg, #e7f6f7 0%, #f6fbfb 55%, #ffffff 100%);
+      border: 1px solid rgba(95, 193, 198, 0.45);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin: 14px 0 18px;
+    }
+
+    .map-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .map-badge {
+      background: var(--brand-ink);
+      color: var(--surface-white);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .map-visual {
+      background: var(--surface-white);
+      border: 1px dashed rgba(67, 166, 171, 0.55);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+    }
+
+    .map-pin-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .map-pin-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--brand-ink);
+    }
+
+    .map-pin-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--brand-primary);
+      box-shadow: 0 0 0 4px rgba(95, 193, 198, 0.25);
+      flex-shrink: 0;
+    }
+
+    .copy-addr-btn {
+      background: var(--brand-primary-soft);
+      color: var(--brand-primary-dark);
+      border: 1px solid rgba(95, 193, 198, 0.4);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .copy-addr-btn:hover {
+      background: var(--brand-primary);
+      color: #ffffff;
+    }
+
+    .map-visual p {
+      font-size: 0.89rem;
+      color: var(--text-body);
+    }
+
+    .map-landmarks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .landmark-chip {
+      font-size: 0.78rem;
+      color: var(--text-body);
+      background: var(--surface-light);
+      border: 1px solid var(--border-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--brand-ink);
+      color: #e6e0dd;
+      padding: 48px 0 36px;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 28px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .footer-brand .logo-text strong {
+      color: var(--surface-white);
+    }
+
+    .footer-brand .logo-text span {
+      color: var(--brand-primary);
+    }
+
+    .footer-brand p {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: #c8c1be;
+      max-width: 440px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.9rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--brand-primary);
+    }
+
+    .footer-bottom {
+      padding-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: #a39b97;
+    }
+
+    /* Mobile Sticky Booking Bar */
+    .mobile-sticky-bar {
+      display: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      body {
+        padding-bottom: 76px;
+      }
+
+      .hero-grid,
+      .location-grid,
+      .doctor-card {
+        grid-template-columns: 1fr;
+      }
+
+      .philosophy-grid,
+      .treatment-grid,
+      .career-list,
+      .tour-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nav-links,
+      .nav-actions {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-block;
+      }
+
+      .nav-wrap.mobile-open .nav-links {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 78px;
+        left: 0;
+        right: 0;
+        background: var(--surface-white);
+        padding: 20px 24px;
+        border-bottom: 1px solid var(--border-soft);
+        box-shadow: var(--shadow-md);
+      }
+
+      .mobile-sticky-bar {
+        display: grid;
+        grid-template-columns: 1fr 1.25fr;
+        gap: 10px;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 120;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(10px);
+        border-top: 1px solid var(--border-soft);
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+        box-shadow: 0 -8px 24px rgba(34, 24, 20, 0.08);
+        transform: translateY(110%);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 0.28s ease, opacity 0.28s ease;
+      }
+
+      .mobile-sticky-bar.is-visible {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .mobile-sticky-bar .btn {
+        padding: 12px 14px;
+        font-size: 0.9rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .philosophy-grid,
+      .treatment-grid,
+      .career-list,
+      .hero-highlights,
+      .tour-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 48px 0;
+      }
+
+      section {
+        padding: 56px 0;
+      }
+
+      .doctor-card {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap" id="navWrap">
+      <a href="#" class="logo-lockup" aria-label="올스마일치과의원 계양점 홈">
+        <img
+          src="원형_투명.png"
+          onerror="this.onerror=null;this.src='원형_1.jpg';"
+          alt="올스마일치과 로고"
+          class="brand-logo-img brand-logo-nav"
+        />
+        <div class="logo-text">
+          <strong>올스마일치과의원 계양점</strong>
+          <span>ALL SMILES DENTAL CLINIC</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#care">진료철학</a></li>
+        <li><a href="#tour">병원 둘러보기</a></li>
+        <li><a href="#doctor">의료진 소개</a></li>
+        <li><a href="#treatments">진료과목</a></li>
+        <li><a href="#hours-location">진료시간·오시는 길</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="https://blog.naver.com/allsmiles_dental" target="_blank" rel="noopener noreferrer" class="btn btn-outline">네이버 블로그</a>
+        <a href="https://m.booking.naver.com/booking/13/bizes/1002409?theme=place&service-target=map-pc&lang=ko&area=plt&map-search=1" target="_blank" rel="noopener noreferrer" class="btn btn-primary">네이버 예약</a>
+      </div>
+
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="메뉴 열기">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="heroSection">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">임학역 4번 출구 인근 · 통합치의학과 전문의 진료</div>
+          <h1>내 가족처럼 소중하게,<br /><span>늘 환자곁에</span></h1>
+          <p>
+            올스마일치과의원 계양점은 통합치의학과 전문의가 진단부터 치료 계획 수립까지 직접 세심하게 살피며,
+            개인별 구강 구조와 생활 습관, 치아 상태를 종합적으로 고려한 정직한 진료를 지향합니다.
+          </p>
+          <div class="hero-cta">
+            <a href="https://m.booking.naver.com/booking/13/bizes/1002409?theme=place&service-target=map-pc&lang=ko&area=plt&map-search=1" target="_blank" rel="noopener noreferrer" class="btn btn-primary">빠른 네이버 예약하기</a>
+            <a href="tel:032-543-2877" class="btn btn-outline">전화 상담 032-543-2877</a>
+          </div>
+          <div class="hero-highlights">
+            <div class="highlight-item">
+              <strong>자연치아 보존 중심</strong>
+              <span>충치·신경·잇몸치료부터 세분화 진료</span>
+            </div>
+            <div class="highlight-item">
+              <strong>수요일 야간진료</strong>
+              <span>평일 퇴근 후 20:00까지 진료</span>
+            </div>
+            <div class="highlight-item">
+              <strong>편리한 접근성</strong>
+              <span>계양산로 216, 3층 (병방시장 앞)</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="병원 공간 및 진료시간 요약">
+          <div class="hero-photo-wrap">
+            <img
+              src="인포데스크.png"
+              alt="올스마일치과의원 계양점 인포데스크"
+            />
+            <span class="hero-photo-tag">올스마일치과의원 계양점 · 3층</span>
+          </div>
+          <div class="hero-card-body">
+            <ul class="quick-info-list">
+              <li>
+                <strong>평일 (월·화·금)</strong>
+                <span>09:30 ~ 18:30</span>
+              </li>
+              <li>
+                <strong>수요일 (야간진료)</strong>
+                <span>09:30 ~ 20:00</span>
+              </li>
+              <li>
+                <strong>토요일</strong>
+                <span>09:30 ~ 13:00</span>
+              </li>
+              <li>
+                <strong>점심시간</strong>
+                <span>평일 13:00 ~ 14:00 (토요일 점심시간 없음)</span>
+              </li>
+              <li>
+                <strong>휴진</strong>
+                <span class="closed-text">목요일 · 일요일 · 공휴일</span>
+              </li>
+            </ul>
+            <a href="https://blog.naver.com/allsmiles_dental" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width: 100%;">공식 네이버 블로그 보기</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Philosophy -->
+    <section id="care" class="bg-light">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Care Philosophy</div>
+          <h2>불편한 증상 치료를 넘어 평생 미소를 지켜드립니다</h2>
+          <p>
+            내 가족처럼 소중하게, 늘 환자곁에. 진료실에 들어서는 순간부터 치료가 마무리되는 날까지 과잉 없이 정직하게 살피며,
+            환자분의 평생 구강 건강을 함께 지키는 든든한 치과가 되겠습니다.
+          </p>
+        </div>
+
+        <div class="philosophy-grid">
+          <article class="info-card">
+            <div class="step-num">01</div>
+            <h3>전문의 직접 진단 및 계획</h3>
+            <p>통합치의학과 전문의가 진단부터 치료 계획 수립까지 직접 세심하게 살피며 구강 구조와 생활 습관을 함께 고려합니다.</p>
+          </article>
+          <article class="info-card">
+            <div class="step-num">02</div>
+            <h3>평생 구강 건강과 재발 방지</h3>
+            <p>당장 불편한 곳만 살피는 데 그치지 않고 치아와 잇몸 상태를 오래 건강하게 유지하고 재발을 줄이는 진료를 이어갑니다.</p>
+          </article>
+          <article class="info-card">
+            <div class="step-num">03</div>
+            <h3>과잉 없는 정직한 소통</h3>
+            <p>꼭 필요한 치료를 알기 쉽게 설명해 드리고, 일상 속에서 부담 없이 들르실 수 있는 편안한 진료 환경을 만듭니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clinic Tour -->
+    <section id="tour">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Clinic Tour</div>
+          <h2>병원 둘러보기</h2>
+          <p>편안하게 머무르실 수 있는 대기 공간부터 독립된 상담실과 청결한 진료실까지 세심하게 준비했습니다.</p>
+        </div>
+
+        <div class="tour-grid">
+          <article class="tour-card">
+            <div class="tour-img-box">
+              <img
+                src="인포데스크.png"
+                alt="올스마일치과의원 계양점 인포데스크"
+              />
+            </div>
+            <div class="tour-caption">
+              <div class="tour-caption-top">
+                <h3>인포데스크 · 접수 안내</h3>
+                <span class="tour-pill">Reception</span>
+              </div>
+              <p>내원하시는 순간부터 따뜻하고 친절하게 접수 및 진료 일정을 안내해 드립니다.</p>
+            </div>
+          </article>
+
+          <article class="tour-card">
+            <div class="tour-img-box">
+              <img
+                src="수술실.png"
+                alt="올스마일치과의원 계양점 수술실"
+              />
+            </div>
+            <div class="tour-caption">
+              <div class="tour-caption-top">
+                <h3>수술실 · 집중 케어</h3>
+                <span class="tour-pill">Surgery</span>
+              </div>
+              <p>철저한 멸균·위생 관리와 정밀 장비를 갖춘 독립 공간에서 안전하고 세심한 진료를 진행합니다.</p>
+            </div>
+          </article>
+
+          <article class="tour-card">
+            <div class="tour-img-box">
+              <img
+                src="상담실.png"
+                alt="올스마일치과의원 계양점 상담실"
+              />
+            </div>
+            <div class="tour-caption">
+              <div class="tour-caption-top">
+                <h3>상담실 · 맞춤 치료 계획</h3>
+                <span class="tour-pill">Consultation</span>
+              </div>
+              <p>현재 구강 상태와 필요한 치료 과정을 화면과 함께 알기 쉽게 설명해 드립니다.</p>
+            </div>
+          </article>
+
+          <article class="tour-card">
+            <div class="tour-img-box">
+              <img
+                src="진료실.png"
+                alt="올스마일치과의원 계양점 진료실"
+              />
+            </div>
+            <div class="tour-caption">
+              <div class="tour-caption-top">
+                <h3>진료실 · 프라이빗 케어</h3>
+                <span class="tour-pill">Treatment</span>
+              </div>
+              <p>파티션으로 구분된 쾌적한 공간에서 위생적이고 세심한 진료를 받으실 수 있습니다.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Doctor / Medical Staff -->
+    <section id="doctor" class="bg-light">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Medical Staff</div>
+          <h2>의료진 소개</h2>
+          <p>치의학 석사 및 보건복지부 인증 통합치의학과 전문의가 세심한 진단과 맞춤형 진료를 안내합니다.</p>
+        </div>
+
+        <div class="doctor-card">
+          <div class="doctor-profile-box">
+            <div class="doctor-emblem-wrap" aria-hidden="true">
+              <img
+                src="원형_투명.png"
+                onerror="this.onerror=null;this.src='원형_1.jpg';"
+                alt="올스마일치과 심볼"
+              />
+            </div>
+            <div class="doctor-role">대표원장 · 통합치의학과 전문의</div>
+            <h3>조미경 원장</h3>
+            <div class="degree">치의학 석사, DDS (Doctor of Dental Surgery)</div>
+            <p class="doctor-quote">
+              “내 가족처럼 소중하게, 늘 환자곁에”<br />
+              구강 구조와 생활 습관, 치아 상태를 함께 살피며 장기적인 구강건강을 지키는 진료를 추구합니다.
+            </p>
+          </div>
+
+          <div>
+            <div class="career-title">주요 학력 및 경력 · 학회 활동</div>
+            <ul class="career-list">
+              <li>치의학 석사, DDS (Doctor of Dental Surgery)</li>
+              <li>통합치의학과전문의 (보건복지부 인증)</li>
+              <li>경찰병원 통합치의학과전문의 과정</li>
+              <li>대한구강악안면임플란트학회 정회원</li>
+              <li>대한심미치과학회 정회원</li>
+              <li>대한치과보철학회 정회원</li>
+              <li>가야보철세미나 수료</li>
+              <li>IPI 치주연수회 수료</li>
+              <li>턱관절장애교육연구회 연수회 수료</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Treatments -->
+    <section id="treatments">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Departments</div>
+          <h2>주요 진료과목</h2>
+          <p>기본 치아 보존 치료부터 임플란트·보철, 소아치과 및 턱관절 진료까지 연령과 상태에 맞춘 진료를 안내합니다.</p>
+        </div>
+
+        <div class="treatment-grid">
+          <article class="treatment-card">
+            <div>
+              <div class="treatment-top">
+                <h3>충치치료</h3>
+                <span class="dot"></span>
+              </div>
+              <div class="treatment-items">충치 검진 · 레진 · 인레이 · 크라운</div>
+              <p class="treatment-desc">초기 우식부터 진행된 충치까지 손상 범위를 정밀하게 살피고 자연치아 보존을 우선으로 수복합니다.</p>
+            </div>
+            <a href="https://m.booking.naver.com/booking/13/bizes/1002409?theme=place&service-target=map-pc&lang=ko&area=plt&map-search=1" target="_blank" rel="noopener noreferrer" class="treatment-link">충치 검진 예약 →</a>
+          </article>
+
+          <article class="treatment-card">
+            <div>
+              <div class="treatment-top">
+                <h3>신경치료</h3>
+                <span class="dot"></span>
+              </div>
+              <div class="treatment-items">신경치료 · 재신경치료 · 보철 마무리</div>
+              <p class="treatment-desc">깊은 충치나 치아 통증으로 손상된 치수 조직을 세심하게 치료해 발치를 줄이고 치아 수명을 지킵니다.</p>
+            </div>
+            <a href="https://m.booking.naver.com/booking/13/bizes/1002409?theme=place&service-target=map-pc&lang=ko&area=plt&map-search=1" target="_blank" rel="noopener noreferrer" class="treatment-link">통증·신경치료 상담 →</a>
+          </article>
+
+          <article class="treatment-card">
+            <div>
+              <div class="treatment-top">
+                <h3>잇몸치료·스케일링</h3>
+                <span class="dot"></span>
+              </div>
+              <div class="treatment-items">잇몸 검진 · 스케일링 · 정기 관리</div>
+              <p class="treatment-desc">잇몸 출혈과 붓기의 원인이 되는 치석·염증을 체계적으로 관리하고 정기 검진으로 잇몸 건강을 지킵니다.</p>
+            </div>
+            <a href="https://m.booking.naver.com/booking/13/bizes/1002409?theme=place&service-target=map-pc&lang=ko&area=plt&map-search=1" target="_blank" rel="noopener noreferrer" class="treatment-link">스케일링 예약 →</a>
+          </article>
+
+          <article class="treatment-card">
+            <div>
+              <div class="treatment-top">
+                <h3>임플란트</h3>
+                <span class="dot"></span>
+              </div>
+              <div class="treatment-items">뼈 상태 검사 · 치료 계획 · 사후 관리</div>
+              <p class="treatment-desc">잇몸뼈 상태와 교합 관계를 꼼꼼히 진단해 개인별 구강 조건에 맞춘 식립 계획과 사후 관리를 진행합니다.</p>
+            </div>
+            <a href="https://m.booking.naver.com/booking/13/bizes/1002409?theme=place&service-target=map-pc&lang=ko&area=plt&map-search=1" target="_blank" rel="noopener noreferrer" class="treatment-link">임플란트 상담 예약 →</a>
+          </article>
+
+          <article class="treatment-card">
+            <div>
+              <div class="treatment-top">
+                <h3>크라운·보철</h3>
+                <span class="dot"></span>
+              </div>
+              <div class="treatment-items">크라운 · 브릿지 · 보철 상담</div>
+              <p class="treatment-desc">치아 파절이나 치료 후 약해진 치아를 보호하고 저작 기능과 자연스러운 심미성을 함께 회복합니다.</p>
+            </div>
+            <a href="https://m.booking.naver.com/booking/13/bizes/1002409?theme=place&service-target=map-pc&lang=ko&area=plt&map-search=1" target="_blank" rel="noopener noreferrer" class="treatment-link">보철 상담 예약 →</a>
+          </article>
+
+          <article class="treatment-card">
+            <div>
+              <div class="treatment-top">
+                <h3>틀니</h3>
+                <span class="dot"></span>
+              </div>
+              <div class="treatment-items">상담 · 제작 · 사용 후 조정</div>
+              <p class="treatment-desc">잇몸 형태와 씹는 습관을 세밀하게 반영해 편하게 착용하실 수 있도록 제작부터 사후 조정까지 돕습니다.</p>
+            </div>
+            <a href="https://m.booking.naver.com/booking/13/bizes/1002409?theme=place&service-target=map-pc&lang=ko&area=plt&map-search=1" target="_blank" rel="noopener noreferrer" class="treatment-link">틀니 맞춤 상담 →</a>
+          </article>
+
+          <article class="treatment-card">
+            <div>
+              <div class="treatment-top">
+                <h3>사랑니 발치</h3>
+                <span class="dot"></span>
+              </div>
+              <div class="treatment-items">사랑니 검진 · 발치 상담</div>
+              <p class="treatment-desc">사랑니의 위치와 주변 치아·신경과의 관계를 면밀히 확인한 뒤 안전한 발치 시기와 방법을 안내합니다.</p>
+            </div>
+            <a href="https://m.booking.naver.com/booking/13/bizes/1002409?theme=place&service-target=map-pc&lang=ko&area=plt&map-search=1" target="_blank" rel="noopener noreferrer" class="treatment-link">사랑니 검진 예약 →</a>
+          </article>
+
+          <article class="treatment-card">
+            <div>
+              <div class="treatment-top">
+                <h3>소아치과</h3>
+                <span class="dot"></span>
+              </div>
+              <div class="treatment-items">충치 예방 · 소아 충치치료</div>
+              <p class="treatment-desc">아이 눈높이에 맞춘 따뜻한 소통으로 치과에 대한 두려움을 줄이고 유치를 건강하게 관리합니다.</p>
+            </div>
+            <a href="https://m.booking.naver.com/booking/13/bizes/1002409?theme=place&service-target=map-pc&lang=ko&area=plt&map-search=1" target="_blank" rel="noopener noreferrer" class="treatment-link">소아 검진 예약 →</a>
+          </article>
+
+          <article class="treatment-card">
+            <div>
+              <div class="treatment-top">
+                <h3>턱관절 진료</h3>
+                <span class="dot"></span>
+              </div>
+              <div class="treatment-items">턱 소리 · 통증 · 입 벌림 불편 상담</div>
+              <p class="treatment-desc">입을 벌릴 때 나는 소리나 턱 주변 통증, 뻐근함의 원인을 살피고 생활 습관 교정과 치료를 안내합니다.</p>
+            </div>
+            <a href="https://m.booking.naver.com/booking/13/bizes/1002409?theme=place&service-target=map-pc&lang=ko&area=plt&map-search=1" target="_blank" rel="noopener noreferrer" class="treatment-link">턱관절 상담 예약 →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hours & Location -->
+    <section id="hours-location" class="bg-light">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Hours & Location</div>
+          <h2>진료시간 및 오시는 길</h2>
+          <p>방문 전 진료시간과 점심시간을 확인해 주시면 더욱 원활하게 안내받으실 수 있습니다.</p>
+        </div>
+
+        <div class="location-grid">
+          <div class="info-card">
+            <h3>진료시간 안내</h3>
+            <table class="hours-table">
+              <tbody>
+                <tr>
+                  <td>월요일 · 화요일 · 금요일</td>
+                  <td>09:30 - 18:30</td>
+                </tr>
+                <tr>
+                  <td>수요일 <span class="night-pill">야간진료</span></td>
+                  <td>09:30 - 20:00</td>
+                </tr>
+                <tr>
+                  <td>토요일</td>
+                  <td>09:30 - 13:00</td>
+                </tr>
+                <tr>
+                  <td>목요일 · 일요일 · 공휴일</td>
+                  <td class="closed-text">휴진</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="lunch-box">
+              <strong>점심시간 (월·화·수·금)</strong>
+              <span>13:00 - 14:00</span>
+            </div>
+
+            <p class="hours-note">* 토요일은 점심시간 없이 13:00까지 진료하며, 진료 일정은 병원 사정에 따라 변동될 수 있습니다.</p>
+          </div>
+
+          <div class="info-card">
+            <h3>위치 및 네이버 지도 연동</h3>
+
+            <div class="map-card">
+              <div class="map-header-row">
+                <strong>NAVER MAP · 오시는 길</strong>
+                <span class="map-badge">임학역 4번 출구 인근</span>
+              </div>
+              <div class="map-visual">
+                <div class="map-pin-title">
+                  <div class="map-pin-left">
+                    <span class="map-pin-dot"></span>
+                    <span>올스마일치과의원 계양점 (3층)</span>
+                  </div>
+                  <button type="button" class="copy-addr-btn" id="copyAddrBtn">주소 복사</button>
+                </div>
+                <p id="clinicAddress">인천광역시 계양구 계양산로 216, 3층 (우편번호 21034)</p>
+                <p style="margin-top: 4px; color: var(--text-muted);">병방시장 앞 튼튼약국 건물 3층</p>
+                <div class="map-landmarks">
+                  <span class="landmark-chip">지하철: 인천1호선 임학역 4번 출구</span>
+                  <span class="landmark-chip">랜드마크: 병방시장 앞 튼튼약국 3층</span>
+                </div>
+              </div>
+            </div>
+
+            <ul class="quick-info-list" style="margin-bottom: 18px;">
+              <li>
+                <strong>전화번호</strong>
+                <span><a href="tel:032-543-2877">032-543-2877</a></span>
+              </li>
+              <li>
+                <strong>네이버 블로그</strong>
+                <span><a href="https://blog.naver.com/allsmiles_dental" target="_blank" rel="noopener noreferrer">blog.naver.com/allsmiles_dental</a></span>
+              </li>
+            </ul>
+
+            <div class="cta-row">
+              <a
+                href="https://map.naver.com/v5/search/%EC%98%AC%EC%8A%A4%EB%A7%88%EC%9D%BC%EC%B9%98%EA%B3%BC%EC%9D%98%EC%9B%90%20%EA%B3%84%EC%96%91%EC%A0%90"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline"
+              >네이버 지도 열기</a>
+              <a
+                href="https://m.booking.naver.com/booking/13/bizes/1002409?theme=place&service-target=map-pc&lang=ko&area=plt&map-search=1"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+              >네이버 예약 열기</a>
+              <a
+                href="https://blog.naver.com/allsmiles_dental"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline"
+              >블로그 소식 보기</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="logo-lockup">
+            <img
+              src="원형_투명.png"
+              onerror="this.onerror=null;this.src='원형_1.jpg';"
+              alt="올스마일치과 로고"
+              class="brand-logo-img brand-logo-footer"
+            />
+            <div class="logo-text">
+              <strong>올스마일치과의원 계양점</strong>
+              <span>ALL SMILES DENTAL CLINIC</span>
+            </div>
+          </a>
+          <p>내 가족처럼 소중하게, 늘 환자곁에 · 인천광역시 계양구 계양산로 216, 3층 · TEL 032-543-2877</p>
+        </div>
+
+        <div class="footer-links">
+          <a href="#care">진료철학</a>
+          <a href="#tour">병원 둘러보기</a>
+          <a href="#doctor">의료진 소개</a>
+          <a href="#treatments">진료과목</a>
+          <a href="#hours-location">진료시간·오시는 길</a>
+          <a href="https://m.booking.naver.com/booking/13/bizes/1002409?theme=place&service-target=map-pc&lang=ko&area=plt&map-search=1" target="_blank" rel="noopener noreferrer">네이버 예약</a>
+          <a href="https://blog.naver.com/allsmiles_dental" target="_blank" rel="noopener noreferrer">네이버 블로그</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 올스마일치과의원 계양점. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Fixed Bottom Booking Bar -->
+  <div class="mobile-sticky-bar" id="mobileStickyBar" aria-label="모바일 빠른 예약 및 전화">
+    <a href="tel:032-543-2877" class="btn btn-outline">전화 상담</a>
+    <a
+      href="https://m.booking.naver.com/booking/13/bizes/1002409?theme=place&service-target=map-pc&lang=ko&area=plt&map-search=1"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn btn-primary"
+    >네이버 예약하기</a>
+  </div>
+
+  <script>
+    // Mobile navigation toggle
+    const menuToggle = document.getElementById("menuToggle");
+    const navWrap = document.getElementById("navWrap");
+    if (menuToggle && navWrap) {
+      menuToggle.addEventListener("click", () => {
+        navWrap.classList.toggle("mobile-open");
+      });
+      navWrap.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navWrap.classList.remove("mobile-open");
+        });
+      });
+    }
+
+    // Reveal mobile sticky bar smoothly after scrolling down
+    const mobileStickyBar = document.getElementById("mobileStickyBar");
+    const toggleMobileBar = () => {
+      if (!mobileStickyBar) return;
+      if (window.scrollY > 260) {
+        mobileStickyBar.classList.add("is-visible");
+      } else {
+        mobileStickyBar.classList.remove("is-visible");
+      }
+    };
+    window.addEventListener("scroll", toggleMobileBar, { passive: true });
+    toggleMobileBar();
+
+    // One-click address copy
+    const copyAddrBtn = document.getElementById("copyAddrBtn");
+    if (copyAddrBtn) {
+      copyAddrBtn.addEventListener("click", async () => {
+        const addrText = "인천광역시 계양구 계양산로 216, 3층";
+        try {
+          await navigator.clipboard.writeText(addrText);
+          const original = copyAddrBtn.textContent;
+          copyAddrBtn.textContent = "복사 완료!";
+          setTimeout(() => {
+            copyAddrBtn.textContent = original;
+          }, 1800);
+        } catch (e) {
+          alert(addrText);
+        }
+      });
+    }
+  </script>
+</body>
+</html>
